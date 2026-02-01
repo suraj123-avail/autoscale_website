@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AWS Cloud & DevOps Project</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+
+        nav {
+            background: #ffffff;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #1e3c72;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1e3c72;
+            font-size: 2rem;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #2a5298;
+        }
+
+        .architecture {
+            background: #eef2f7;
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .architecture ul {
+            list-style: none;
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .architecture ul li::before {
+            content: "✔ ";
+            color: green;
+            font-weight: bold;
+        }
+
+        .traffic-flow {
+            background: #ffffff;
+            border-left: 5px solid #2a5298;
+            padding: 20px;
+            margin-top: 30px;
+            font-family: monospace;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>AWS Secure Web Hosting Project</h1>
+    <p>VPC | Bastion Host | ALB | Auto Scaling | GitHub | CloudWatch | SNS</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#services">AWS Services</a></li>
+        <li><a href="#scaling">Auto Scaling</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="about">
+    <h2>Project Overview</h2>
+    <p style="text-align:center; max-width:800px; margin:auto;">
+        This project demonstrates a real-world AWS cloud architecture where a secure, highly available
+        web application is deployed using public and private subnets. All inbound traffic flows through
+        an Application Load Balancer, while backend servers remain private and scalable.
+    </p>
+</section>
+
+<section id="architecture">
+    <h2>Architecture Design</h2>
+    <div class="architecture">
+        <ul>
+            <li>Custom VPC with public and private subnets</li>
+            <li>Public EC2 instance acting as Bastion Host</li>
+            <li>Private EC2 instances hosting Apache web server</li>
+            <li>Application Load Balancer for traffic routing</li>
+            <li>Auto Scaling Group for high availability</li>
+            <li>CloudWatch and SNS for monitoring and alerts</li>
+        </ul>
+    </div>
+
+    <div class="traffic-flow">
+        User → ALB (Public Subnet) → Target Group → Private EC2 → Apache → HTML Page
+    </div>
+</section>
+
+<section id="services">
+    <h2>AWS Services Used</h2>
+    <div class="card-container">
+        <div class="card">
+            <h3>Amazon EC2</h3>
+            <p>Used for hosting bastion host and private application servers.</p>
+        </div>
+        <div class="card">
+            <h3>VPC</h3>
+            <p>Network isolation with controlled inbound and outbound access.</p>
+        </div>
+        <div class="card">
+            <h3>ALB</h3>
+            <p>Distributes incoming traffic to healthy private instances.</p>
+        </div>
+        <div class="card">
+            <h3>Auto Scaling</h3>
+            <p>Automatically adds or removes EC2 instances based on traffic.</p>
+        </div>
+        <div class="card">
+            <h3>CloudWatch</h3>
+            <p>Monitors metrics like RequestCountPerTarget.</p>
+        </div>
+        <div class="card">
+            <h3>SNS</h3>
+            <p>Sends alerts when scaling events occur.</p>
+        </div>
+    </div>
+</section>
+
+<section id="scaling">
+    <h2>Auto Scaling Strategy</h2>
+    <p style="max-width:900px; margin:auto; text-align:center;">
+        Auto Scaling is configured on private EC2 instances using an Auto Scaling Group and Launch Template.
+        Scaling is triggered based on ALB RequestCountPerTarget metric. When traffic increases beyond a defined
+        threshold, a new EC2 instance is launched automatically and added to the target group.
+    </p>
+</section>
+
+<section id="contact">
+    <h2>About Me</h2>
+    <p style="text-align:center;">
+        Name: Babu Rao <br>
+        Role: Cloud / DevOps Engineer <br>
+        Project Type: AWS Real-Time Architecture
+    </p>
+</section>
+
+<footer>
+    <p>© 2026 AWS Cloud Project</p>
+    <p>Designed & Implemented by Babu Rao</p>
+</footer>
+
+</body>
+</html>
+
